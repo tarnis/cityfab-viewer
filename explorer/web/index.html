@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CityFab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font: 13px system-ui, sans-serif; }
+  #panel { position: absolute; top: 12px; left: 12px; width: 250px; max-height: calc(100vh - 48px); overflow-y: auto; padding: 12px 14px; border-radius: 8px;
+           background: rgba(20, 22, 26, 0.82); color: #eee; }
+  #panel h1 { font-size: 15px; margin: 0 0 8px; }
+  #panel label { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; }
+  #panel input[type=range] { width: 120px; }
+  #panel label span { margin-left: auto; margin-right: 6px; color: #aaa; }
+  #play { padding: 0 6px; }
+  #panel.embedded { top: 8px; left: 8px; transform: scale(0.9); transform-origin: top left; }
+  #status { margin: 0 0 6px; color: #aaa; font-size: 12px; }
+  #credits { position: absolute; bottom: 6px; left: 10px; color: #ddd; font-size: 11px; text-shadow: 0 0 3px #000; }
+  #credits a { color: #ddd; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+    "@takram/three-geospatial": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/index.js",
+    "@takram/three-geospatial/shaders": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/shaders.js",
+    "@takram/three-atmosphere": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/index.js",
+    "@takram/three-atmosphere/shaders/bruneton": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/shaders/bruneton.js",
+    "@takram/three-clouds": "https://cdn.jsdelivr.net/npm/@takram/three-clouds@0.7.6/build/index.js",
+    "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@2.1.2/dist/N8AO.js",
+    "3d-tiles-renderer/three": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three.js",
+    "3d-tiles-renderer/three/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three-plugins.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="panel">
+  <h1>CityFab</h1>
+  <div id="status">Loading…</div>
+  <label><select id="hotspot"></select></label>
+  <label>Time of day <input id="time" type="range" min="0" max="23.75" step="0.25" value="15">
+    <button id="play" type="button" title="Run the clock (24 h in 30 s)">▶</button></label>
+  <div id="time-v">15:00</div>
+  <label>Clouds <select id="clouds"><option value="live">Live weather</option><option value="manual">Manual</option><option value="off">Off</option></select>
+    <select id="cq"><option value="low">low</option><option value="medium">medium</option><option value="high">high</option></select></label>
+  <label>Cloud cover <span id="cover-v"></span><input id="cover" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+  <label>Exposure <span id="exposure-v"></span><input id="exposure" type="range" min="0.3" max="1.5" step="0.05" value="1"></label>
+  <label>Shadows <span id="shadow-v"></span><input id="shadow" type="range" min="0" max="1" step="0.05" value="1"></label>
+  <label>Weathering <span id="weather-v"></span><input id="weather" type="range" min="0" max="1" step="0.05"></label>
+  <label>Lit windows <span id="lit-v"></span><input id="lit" type="range" min="0" max="1" step="0.05"></label>
+  <label>Night glow <input id="glow" type="checkbox" checked></label>
+</div>
+<div id="credits">Terrain + imagery: <span id="globe-credits">our globe</span> · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · street furniture from <a href="https://www.mapillary.com">Mapillary</a> data<span id="weather-credit"></span>
+  <a href="https://www.mapillary.com"><img src="../../gui/static/mapillary_logo.png" alt="Mapillary" height="16" style="vertical-align: middle"></a></div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
