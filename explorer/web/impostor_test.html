@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<!-- T6a gate page (trees_design.md § T6): a tree model (far by default — what Explorer shows up close; &lod=near) | its impostor, side by side, one sun, the
+     camera orbiting. ?type=live_oak&v=0&dist=60 (camera distance, m), &only=near|imp, &shadow=0. Serve CityFab2/ and open
+     localhost:8903/explorer/web/impostor_test.html. -->
+<head><meta charset="utf-8"><title>Impostor test</title>
+<style>body{margin:0;background:#9db4cf;font:13px sans-serif}#info{position:fixed;left:8px;top:8px;background:#fffc;padding:6px 10px;border-radius:4px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script></head>
+<body><div id="info">left: model · right: impostor · drag to orbit, wheel to zoom, space = pause</div>
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { impostorDepth, patchImpostor } from "./impostor_glsl.js";
+
+const q = new URLSearchParams(location.search);
+const type = q.get("type") || "live_oak", v = q.get("v") || "0", dist = +(q.get("dist") || 60);
+const base = `/assets/trees/botaniq_models/${type}/${type}_v${v}`;
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(devicePixelRatio);
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = q.get("shadow") !== "0";      // &shadow=0: no shadows
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9db4cf);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.5, 5000);
+cam.position.set(0, dist * 0.45, dist);
+const controls = new OrbitControls(cam, renderer.domElement); controls.target.set(0, 5, 0);
+controls.autoRotate = true; controls.autoRotateSpeed = 1.2;
+scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x4a4a3a, 1.2));
+const sun = new THREE.DirectionalLight(0xfff2dd, 2.6); sun.position.set(30, 50, 20); scene.add(sun);
+sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40 }); sun.shadow.mapSize.set(2048, 2048);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshStandardMaterial({ color: 0x6f7a55 }));
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const loader = new GLTFLoader();
+const [near, imp] = await Promise.all([loader.loadAsync(base + `_${q.get("lod") || "far"}.gltf`), loader.loadAsync(base + "_imp.gltf")]);
+const box = new THREE.Box3().setFromObject(near.scene); const w = box.max.x - box.min.x;
+const only = q.get("only");          // near | imp: one of them, at the centre (for exact comparisons)
+const off = only ? 0 : 0.65 * w;
+near.scene.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+near.scene.position.x = -off; if (only !== "imp") scene.add(near.scene);
+// impostor drawn the way the tiles draw it: one instance (yaw + scale), here yaw 0, scale 1
+imp.scene.traverse((o) => {
+  if (!o.isMesh) return;
+  patchImpostor(o.material);
+  const im = new THREE.InstancedMesh(o.geometry, o.material, 1);
+  im.setMatrixAt(0, new THREE.Matrix4().makeTranslation(off, 0, 0)); im.frustumCulled = false;
+  Object.assign(im, { castShadow: true, customDepthMaterial: impostorDepth(o.material) });   // shadow turned to the sun
+  if (only !== "near") scene.add(im);
+});
+addEventListener("keydown", (e) => { if (e.code === "Space") controls.autoRotate = !controls.autoRotate; });
+addEventListener("resize", () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+window.TEST = { ready: true, cam, controls, renderer, scene };
+renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, cam); });
+</script></body></html>

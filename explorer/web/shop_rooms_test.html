@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<!-- Modelled shop rooms check page (detail/shop_interiors_design.md SI3a): every room of assets/shops/rooms.webp behind
+     a three-pane shop front, drawn by gui/static/shop_room_glsl.js. Move the mouse left / right to
+     walk past. ?night=1 (default 0 = day), &yaw=0,30,55 (degrees; default 15), &rooms=cafe_a,cafe_b (default all), &dist=7 (m), &flat=1 (plain room
+     brightness). Serve CityFab2/ and open localhost:8903/explorer/web/shop_rooms_test.html. -->
+<head><meta charset="utf-8"><title>Shop rooms</title>
+<style>body{margin:0;background:#2a2d33;font:14px sans-serif;color:#fff;overflow:hidden}.l{position:fixed;background:#0009;padding:2px 8px;border-radius:3px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { SHOP_ROOM } from "../../gui/static/shop_room_glsl.js";
+const q = new URLSearchParams(location.search), night = +(q.get("night") ?? 0), dist = +(q.get("dist") ?? 7);
+const yaws = (q.get("yaw") ?? "15").split(",").map(Number), W = 6, H = 3;
+const gain = q.get("flat") === "1" ? 1 : 0.7 + 0.8 * night;   // dimmer by day, bright after dusk
+const meta = await (await fetch("../../assets/shops/rooms.json")).json();
+const atlas = await new THREE.TextureLoader().loadAsync("../../assets/shops/rooms.webp");
+Object.assign(atlas, { colorSpace: THREE.SRGBColorSpace, anisotropy: 8, premultiplyAlpha: false }); atlas.needsUpdate = true;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.toneMapping = THREE.NeutralToneMapping; renderer.autoClear = false;
+document.body.appendChild(renderer.domElement);
+const want = q.get("rooms")?.split(","), rooms = meta.rooms.map((r, i) => ({ ...r, i })).filter((r) => !want || want.includes(r.name));
+const n = rooms.length * yaws.length, cols = yaws.length > 1 ? yaws.length : Math.min(n, 5), cells = [];
+const cw = innerWidth / cols, ch = innerHeight / Math.ceil(n / cols);
+rooms.forEach((room, order) => {
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { atlas: { value: atlas }, planes: { value: new THREE.Vector2(room.planes_m.mid, room.planes_m.front) }, eye: { value: new THREE.Vector3() } },
+    vertexShader: "varying vec3 vP; varying vec2 vAt; void main(){ vP = position; vAt = position.xy + vec2(3.0, 0.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: `uniform sampler2D atlas; uniform vec2 planes; uniform vec3 eye; varying vec3 vP; varying vec2 vAt;\n${SHOP_ROOM}
+      void main(){ gl_FragColor = vec4(bw_shopRoom(atlas, ${room.i}.0, planes, vP, eye, vAt, vec2(${W}.0, ${H}.0)) * ${gain.toFixed(3)}, 1.0);
+      #include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` });
+  const scene = new THREE.Scene(), wall = new THREE.MeshBasicMaterial({ color: night ? 0x14161c : 0x7d6a5c });
+  const box = (x, y, w, h) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), wall); m.position.set(x, y, 0); scene.add(m); };
+  for (const x of [-1.95, 0, 1.95]) {                                // three panes of one shop, one room behind them
+    const g = new THREE.PlaneGeometry(1.85, 2.45); g.translate(x, 1.5, 0); scene.add(new THREE.Mesh(g, mat));
+  }
+  for (const x of [-2.94, -0.975, 0.975, 2.94]) box(x, 1.5, 0.1, 2.5);
+  box(0, 0.13, 6, 0.28); box(0, 2.95, 6, 0.45);
+  yaws.forEach((yaw, c) => {
+    const k = order * yaws.length + c, x = (k % cols) * cw, top = Math.floor(k / cols) * ch;
+    cells.push({ scene, mat, yaw, x, y: innerHeight - top - ch });
+    const l = document.createElement("div"); l.className = "l"; l.textContent = `${room.name} · ${yaw}°`;
+    l.style.left = `${x + 8}px`; l.style.top = `${top + 8}px`; document.body.appendChild(l);
+  });
+});
+const cam = new THREE.PerspectiveCamera(34, cw / ch, 0.1, 100);
+function draw(extra) {
+  renderer.setScissorTest(false); renderer.setClearColor(night ? 0x0b0d12 : 0x9fb0c0); renderer.clear(); renderer.setScissorTest(true);
+  for (const c of cells) {
+    const a = THREE.MathUtils.degToRad(THREE.MathUtils.clamp(c.yaw + extra, -75, 75));
+    cam.position.set(dist * Math.sin(a), 1.7, dist * Math.cos(a)); cam.lookAt(0, 1.5, 0); c.mat.uniforms.eye.value.copy(cam.position);
+    renderer.setViewport(c.x, c.y, cw, ch); renderer.setScissor(c.x, c.y, cw, ch); renderer.render(c.scene, cam);
+  }
+}
+draw(0);
+addEventListener("mousemove", (e) => draw((e.clientX / innerWidth - 0.5) * 60));
+window.READY = true;
+</script></body></html>

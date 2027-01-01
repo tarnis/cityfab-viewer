@@ -1,0 +1,175 @@
+{
+ "version": 1,
+ "city": "Ship Channel",
+ "built": "2026-12-31",
+ "layers": [
+  {
+   "layer": "Buildings",
+   "source": "OpenStreetMap footprints",
+   "date": "fetched 2026-12-30",
+   "stats": [
+    [
+     "buildings",
+     0
+    ]
+   ]
+  },
+  {
+   "layer": "Ground",
+   "source": "USDA NAIP aerial",
+   "date": "2024-10-10 – 2024-10-13",
+   "stats": [
+    [
+     "grass m²",
+     2449119
+    ],
+    [
+     "paved lots m²",
+     1887964
+    ]
+   ]
+  },
+  {
+   "layer": "Water",
+   "source": "OpenStreetMap + USDA NAIP, levels from USGS 3DEP",
+   "date": "fetched 2026-12-27",
+   "stats": [
+    [
+     "bodies",
+     105
+    ],
+    [
+     "area m²",
+     5868293
+    ]
+   ]
+  },
+  {
+   "layer": "Terrain",
+   "source": "USGS 3DEP 1 m DEM",
+   "date": "—",
+   "stats": [
+    [
+     "area",
+     "8.0 × 6.3 km"
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Roads, lanes",
+   "source": "© OpenStreetMap contributors",
+   "date": "fetched 2026-12-30",
+   "stats": [
+    [
+     "lanes",
+     9163
+    ],
+    [
+     "lane-km",
+     999.5
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Traffic counts",
+   "source": "H-GAC / TxDOT / City of Houston",
+   "date": "counted 1991 – 2022",
+   "stats": [
+    [
+     "counts used",
+     "58 of 113"
+    ],
+    [
+     "roads from counts",
+     95
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Signals, stops",
+   "source": "City of Houston TDO + OSM stop signs",
+   "date": "fetched 2026-12-28",
+   "stats": [
+    [
+     "signals",
+     25
+    ],
+    [
+     "stop-controlled",
+     721
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Day shapes",
+   "source": "FHWA TMAS 2023: 3 continuous count stations within 40 km (3U), 1050 station-days",
+   "date": "by kind of day",
+   "stats": [
+    [
+     "weekday",
+     "× 1.08"
+    ],
+    [
+     "friday",
+     "× 1.12"
+    ],
+    [
+     "saturday",
+     "× 0.90"
+    ],
+    [
+     "sunday",
+     "× 0.73"
+    ],
+    [
+     "holiday",
+     "× 0.77"
+    ]
+   ]
+  },
+  {
+   "group": "ships",
+   "layer": "Ships",
+   "source": "NOAA Marine Cadastre / U.S. Coast Guard AIS (CC0)",
+   "date": "recorded 7 days, 2023-09-01 – 2024-12-25",
+   "stats": [
+    [
+     "vessels a day",
+     "46–119"
+    ],
+    [
+     "kinds (a day)",
+     "towboat 46, tug 18, cargo 13"
+    ]
+   ]
+  },
+  {
+   "group": "rail",
+   "layer": "Rail",
+   "source": "OpenStreetMap tracks + FRA Highway-Rail Crossing Inventory (trains a day per crossing; runs modelled from them)",
+   "date": "fetched 2026-12-28",
+   "stats": [
+    [
+     "track km",
+     75.8
+    ],
+    [
+     "lines with train counts",
+     19
+    ],
+    [
+     "most trains a day",
+     41.0
+    ],
+    [
+     "road crossings",
+     34
+    ]
+   ]
+  }
+ ]
+}

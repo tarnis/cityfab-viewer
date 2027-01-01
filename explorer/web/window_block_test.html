@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<!-- New windows on one real block (detail/window_interiors_design.md WR2), drawn by Explorer's own building shader.
+     First: module_05_tiles/build_check_block.py --config … --block …  Then this page: ?building=<id> (look at it; default: the
+     first) &yaw=20 (degrees) &dist=18 (m) &up=1.7 (m, eye height) &lit=0.6 &glass=0 &hour=19 &see= &mirror= (glass_controls.js).
+     Drag = orbit, right drag = move, wheel = zoom. window.BAD_PIXELS() counts not-a-number pixels (must be 0). -->
+<head><meta charset="utf-8"><title>Windows on a block</title><style>body{margin:0;overflow:hidden}</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+    "@takram/three-geospatial": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/index.js",
+    "@takram/three-geospatial/shaders": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/shaders.js",
+    "@takram/three-atmosphere": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/index.js",
+    "@takram/three-atmosphere/shaders/bruneton": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/shaders/bruneton.js",
+    "@takram/three-clouds": "https://cdn.jsdelivr.net/npm/@takram/three-clouds@0.7.6/build/index.js",
+    "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@2.1.2/dist/N8AO.js",
+    "3d-tiles-renderer/three": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three.js",
+    "3d-tiles-renderer/three/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three-plugins.js"
+  }
+}
+</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CityShaderPlugin, makeUniforms, setGlass, setLitShare, setNight, setShops } from "./tile_shaders.js";
+import { glassControls } from "./glass_controls.js";
+import { skies } from "./glass_sky.js";
+import { StreetLights } from "./street_lights.js";
+const q = new URLSearchParams(location.search), num = (k, d) => +(q.get(k) ?? d);
+const base = new URL(q.get("base") ?? "../../module_05_tiles/output/check_block/", location.href).href;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(), U = makeUniforms(base, null, renderer), setSky = skies(renderer, scene);
+new StreetLights(null, U, scene); setLitShare(U, num("lit", 0.6));
+const { blocks } = await (await fetch(`${base}buildings/blocks.json`)).json();
+const [name, block] = Object.entries(blocks)[0], i = Math.max(0, block.ids.indexOf(q.get("building") ?? block.ids[0]));
+const gltf = await new GLTFLoader().loadAsync(`${base}buildings/${name}.glb`);
+new CityShaderPlugin(U, base).processTileModel(gltf.scene, { content: { uri: `buildings/${name}.glb` } });
+scene.add(gltf.scene);
+const b = block.box[i], box = new THREE.Box3(new THREE.Vector3(...b.slice(0, 3)), new THREE.Vector3(...b.slice(3)));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(600, 600), new THREE.MeshStandardMaterial({ color: 0x6b6a64, roughness: 1 }));
+floor.rotation.x = -Math.PI / 2; floor.position.y = b[1] - 0.02; scene.add(floor);
+const c = box.getCenter(new THREE.Vector3()), a = num("yaw", 90) * Math.PI / 180, size = box.getSize(new THREE.Vector3());
+const d = num("dist", 18) + Math.abs(Math.sin(a)) * size.x / 2 + Math.abs(Math.cos(a)) * size.z / 2;
+const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.2, 800);
+cam.position.set(c.x + d * Math.sin(a), b[1] + num("up", 1.7), c.z + d * Math.cos(a));
+const controls = new OrbitControls(cam, renderer.domElement); controls.target.copy(c); controls.update();
+const draw = () => renderer.render(scene, cam);
+const apply = glassControls(q, ({ glass, night, see, mirror }) => {
+  setNight(U, night ? 1 : 0); setShops(U, 1, night ? 19 : 14); setGlass(U, glass, see, mirror); setSky(night); draw();
+});
+controls.addEventListener("change", draw);
+while (!U.u_shopRooms.value) await new Promise((r) => setTimeout(r, 50));
+apply();
+window.BAD_PIXELS = () => {
+  const t = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.FloatType }), px = new Float32Array(innerWidth * innerHeight * 4);
+  renderer.setRenderTarget(t); draw(); renderer.readRenderTargetPixels(t, 0, 0, innerWidth, innerHeight, px); renderer.setRenderTarget(null); draw();
+  return px.reduce((n, v) => n + !Number.isFinite(v), 0);
+};
+window.READY = true;
+</script></body></html>

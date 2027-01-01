@@ -1,0 +1,73 @@
+/* theme.css — Explorer's overlay windows in the splash's design (Matthew 2026-12-30: "Would be cool if the overlay
+   windows could borrow from the same design/palette"): deep navy glass, thin cyan edges,
+   letter-spaced capitals for headings, cyan figures, the splash's purple → cyan gradient for accents.
+   Loaded after index.html's own styles; layout stays there, only the look is here. */
+:root {
+  --cf-bg: rgba(5, 11, 24, 0.84);
+  --cf-edge: rgba(103, 232, 249, 0.26);
+  --cf-cyan: #67e8f9;
+  --cf-ice: #a5f3fc;
+  --cf-text: #e3f2fb;
+  --cf-dim: #8aa9bf;
+  --cf-grad: linear-gradient(90deg, #6d28d9, #3b82f6, #22d3ee);
+  --cf-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+html, body { font-family: Inter, system-ui, sans-serif; }
+
+/* windows: glass + thin cyan edge (corner brackets tried, dropped — Matthew: "Not crazy about the corner elements") */
+#panel, #data, #status, #timebar {
+  color: var(--cf-text);
+  background-color: var(--cf-bg);
+  border: 1px solid var(--cf-edge);
+  border-radius: 3px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.07), inset 0 0 18px rgba(34, 211, 238, 0.04);
+}
+
+/* headings */
+#panel h1 { font-weight: 800; font-size: 16px; letter-spacing: -0.02em; text-shadow: 0 0 14px rgba(34, 211, 238, 0.35); }
+#data > h2 { font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--cf-cyan); }
+#panel h1::after, #data > h2::after { color: var(--cf-cyan); }
+#data h3 { color: var(--cf-cyan); letter-spacing: 0.22em; font-size: 10px; opacity: 0.85; }
+#data h3 span { color: var(--cf-dim); }
+#parcel h2 { color: var(--cf-ice); }
+
+/* text + figures */
+#panel label span, #data label span, #parcel th, #sources .s, #parcel .src { color: var(--cf-dim); }
+#data .n, #sources .d { color: var(--cf-cyan); font-variant-numeric: tabular-nums; }
+#data .live, #sources td { color: var(--cf-text); }
+#sources th { color: var(--cf-ice); }
+#parcel { border-top-color: var(--cf-edge); }
+#panel a, #data a, #parcel .src a, #credits a { color: var(--cf-cyan); }
+
+/* stats window: a timecode-like line */
+#status { font: 11px/1.3 var(--cf-mono); letter-spacing: 0.06em; color: var(--cf-ice); }
+
+/* controls */
+#panel, #data, #timebar { accent-color: #22d3ee; }
+#panel button, #data button, #timebar button, #panel select, #data select, #timebar select {
+  font: 600 10px Inter, system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cf-ice); background: rgba(8, 30, 56, 0.7); border: 1px solid var(--cf-edge); border-radius: 2px;
+  padding: 3px 8px; cursor: pointer;
+}
+#panel select, #data select, #timebar select { text-transform: none; letter-spacing: 0.04em; }
+#panel button:hover, #data button:hover, #timebar button:hover { border-color: var(--cf-cyan); box-shadow: 0 0 10px rgba(34, 211, 238, 0.35); }
+#air-follow.on, #info[aria-pressed="true"] { color: #fff; border-color: var(--cf-cyan); background: rgba(34, 211, 238, 0.18); }
+#parcel .close { background: none; border: 0; box-shadow: none; color: var(--cf-dim); font-size: 18px; letter-spacing: 0; }
+input[type=date], input[type=text], input[type=number] {
+  color: var(--cf-text); background: rgba(8, 30, 56, 0.7); border: 1px solid var(--cf-edge); border-radius: 2px; color-scheme: dark;
+}
+
+/* time bar: cyan glowing cursor, time in the mono face */
+#timebar input[type=range]::-webkit-slider-thumb { background: var(--cf-ice); box-shadow: 0 0 8px #22d3ee, 0 0 2px #000; }
+#timebar input[type=range]::-moz-range-thumb { background: var(--cf-ice); box-shadow: 0 0 8px #22d3ee; }
+#timebar canvas.sky { border-radius: 2px; box-shadow: inset 0 0 0 1px var(--cf-edge); }
+#time-v { font: 11px var(--cf-mono); letter-spacing: 0.08em; color: var(--cf-ice); }
+
+/* thin cyan scrollbars in the panels */
+#panel, #data { scrollbar-width: thin; scrollbar-color: rgba(103, 232, 249, 0.35) transparent; }
+#panel::-webkit-scrollbar, #data::-webkit-scrollbar { width: 6px; }
+#panel::-webkit-scrollbar-thumb, #data::-webkit-scrollbar-thumb { background: rgba(103, 232, 249, 0.3); border-radius: 3px; }
+
+#credits { color: var(--cf-dim); }

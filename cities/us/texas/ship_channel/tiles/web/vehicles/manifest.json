@@ -1,0 +1,655 @@
+{
+ "sedan": {
+  "class": "car",
+  "near": {
+   "file": "models/sedan/sedan_near.gltf",
+   "tris": 602
+  },
+  "length_m": 4.885,
+  "width_m": 1.94,
+  "height_m": 1.44,
+  "front_m": 2.45,
+  "rear_m": 2.435,
+  "far": {
+   "file": "models/sedan/sedan_far.gltf",
+   "tris": 258
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "white",
+     "#E9E9E5",
+     0.27
+    ],
+    [
+     "black",
+     "#141516",
+     0.21
+    ],
+    [
+     "grey",
+     "#5B5F63",
+     0.17
+    ],
+    [
+     "silver",
+     "#A4A7AA",
+     0.11
+    ],
+    [
+     "blue",
+     "#203A68",
+     0.09
+    ],
+    [
+     "red",
+     "#8A1717",
+     0.09
+    ],
+    [
+     "beige",
+     "#8A7A62",
+     0.03
+    ],
+    [
+     "green",
+     "#2F4A37",
+     0.01
+    ],
+    [
+     "other",
+     "#B98A2A",
+     0.02
+    ]
+   ]
+  },
+  "attach": {},
+  "axles_y": [
+   -1.42,
+   1.43
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "suv": {
+  "class": "car",
+  "near": {
+   "file": "models/suv/suv_near.gltf",
+   "tris": 594
+  },
+  "length_m": 4.945,
+  "width_m": 2.02,
+  "height_m": 1.78,
+  "front_m": 2.48,
+  "rear_m": 2.465,
+  "far": {
+   "file": "models/suv/suv_far.gltf",
+   "tris": 250
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "white",
+     "#E9E9E5",
+     0.27
+    ],
+    [
+     "black",
+     "#141516",
+     0.21
+    ],
+    [
+     "grey",
+     "#5B5F63",
+     0.17
+    ],
+    [
+     "silver",
+     "#A4A7AA",
+     0.11
+    ],
+    [
+     "blue",
+     "#203A68",
+     0.09
+    ],
+    [
+     "red",
+     "#8A1717",
+     0.09
+    ],
+    [
+     "beige",
+     "#8A7A62",
+     0.03
+    ],
+    [
+     "green",
+     "#2F4A37",
+     0.01
+    ],
+    [
+     "other",
+     "#B98A2A",
+     0.02
+    ]
+   ]
+  },
+  "attach": {},
+  "axles_y": [
+   -1.45,
+   1.45
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "pickup": {
+  "class": "car",
+  "near": {
+   "file": "models/pickup/pickup_near.gltf",
+   "tris": 632
+  },
+  "length_m": 5.845,
+  "width_m": 2.06,
+  "height_m": 1.9,
+  "front_m": 2.93,
+  "rear_m": 2.915,
+  "far": {
+   "file": "models/pickup/pickup_far.gltf",
+   "tris": 256
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "white",
+     "#E9E9E5",
+     0.27
+    ],
+    [
+     "black",
+     "#141516",
+     0.21
+    ],
+    [
+     "grey",
+     "#5B5F63",
+     0.17
+    ],
+    [
+     "silver",
+     "#A4A7AA",
+     0.11
+    ],
+    [
+     "blue",
+     "#203A68",
+     0.09
+    ],
+    [
+     "red",
+     "#8A1717",
+     0.09
+    ],
+    [
+     "beige",
+     "#8A7A62",
+     0.03
+    ],
+    [
+     "green",
+     "#2F4A37",
+     0.01
+    ],
+    [
+     "other",
+     "#B98A2A",
+     0.02
+    ]
+   ]
+  },
+  "attach": {},
+  "axles_y": [
+   -1.75,
+   1.85
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "van": {
+  "class": "van",
+  "near": {
+   "file": "models/van/van_near.gltf",
+   "tris": 560
+  },
+  "length_m": 5.94,
+  "width_m": 2.26,
+  "height_m": 2.62,
+  "front_m": 2.98,
+  "rear_m": 2.96,
+  "far": {
+   "file": "models/van/van_far.gltf",
+   "tris": 232
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "white",
+     "#EDEDEA",
+     0.7
+    ],
+    [
+     "silver",
+     "#A4A7AA",
+     0.1
+    ],
+    [
+     "red",
+     "#8A1717",
+     0.06
+    ],
+    [
+     "blue",
+     "#203A68",
+     0.08
+    ],
+    [
+     "black",
+     "#141516",
+     0.06
+    ]
+   ]
+  },
+  "attach": {},
+  "axles_y": [
+   -1.9,
+   1.75
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "box_truck": {
+  "class": "truck",
+  "near": {
+   "file": "models/box_truck/box_truck_near.gltf",
+   "tris": 532
+  },
+  "length_m": 7.605,
+  "width_m": 2.542,
+  "height_m": 3.5,
+  "front_m": 3.83,
+  "rear_m": 3.775,
+  "far": {
+   "file": "models/box_truck/box_truck_far.gltf",
+   "tris": 236
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "white",
+     "#EDEDEA",
+     0.7
+    ],
+    [
+     "silver",
+     "#A4A7AA",
+     0.1
+    ],
+    [
+     "red",
+     "#8A1717",
+     0.06
+    ],
+    [
+     "blue",
+     "#203A68",
+     0.08
+    ],
+    [
+     "black",
+     "#141516",
+     0.06
+    ]
+   ]
+  },
+  "attach": {},
+  "axles_y": [
+   -2.4,
+   2.75
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "semi_tractor": {
+  "class": "truck",
+  "near": {
+   "file": "models/semi_tractor/semi_tractor_near.gltf",
+   "tris": 784
+  },
+  "length_m": 6.995,
+  "width_m": 2.6,
+  "height_m": 3.9,
+  "front_m": 3.475,
+  "rear_m": 3.52,
+  "far": {
+   "file": "models/semi_tractor/semi_tractor_far.gltf",
+   "tris": 308
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "white",
+     "#E9E9E5",
+     0.27
+    ],
+    [
+     "black",
+     "#141516",
+     0.21
+    ],
+    [
+     "grey",
+     "#5B5F63",
+     0.17
+    ],
+    [
+     "silver",
+     "#A4A7AA",
+     0.11
+    ],
+    [
+     "blue",
+     "#203A68",
+     0.09
+    ],
+    [
+     "red",
+     "#8A1717",
+     0.09
+    ],
+    [
+     "beige",
+     "#8A7A62",
+     0.03
+    ],
+    [
+     "green",
+     "#2F4A37",
+     0.01
+    ],
+    [
+     "other",
+     "#B98A2A",
+     0.02
+    ]
+   ]
+  },
+  "attach": {
+   "fifth_wheel": [
+    0.0,
+    -2.45,
+    1.2
+   ]
+  },
+  "axles_y": [
+   -3.0,
+   -1.95,
+   2.3
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "semi_trailer": {
+  "class": "trailer",
+  "near": {
+   "file": "models/semi_trailer/semi_trailer_near.gltf",
+   "tris": 472
+  },
+  "length_m": 16.26,
+  "width_m": 2.6,
+  "height_m": 4.1,
+  "front_m": 8.1,
+  "rear_m": 8.16,
+  "far": {
+   "file": "models/semi_trailer/semi_trailer_far.gltf",
+   "tris": 176
+  },
+  "paint": null,
+  "attach": {
+   "kingpin": [
+    0.0,
+    7.2,
+    1.2
+   ]
+  },
+  "axles_y": [
+   -7.25,
+   -6.0
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "city_bus": {
+  "class": "bus",
+  "near": {
+   "file": "models/city_bus/city_bus_near.gltf",
+   "tris": 590
+  },
+  "length_m": 12.28,
+  "width_m": 2.732,
+  "height_m": 3.45,
+  "front_m": 6.14,
+  "rear_m": 6.14,
+  "far": {
+   "file": "models/city_bus/city_bus_far.gltf",
+   "tris": 262
+  },
+  "paint": null,
+  "attach": {},
+  "axles_y": [
+   -2.6,
+   3.8
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "school_bus": {
+  "class": "bus",
+  "near": {
+   "file": "models/school_bus/school_bus_near.gltf",
+   "tris": 618
+  },
+  "length_m": 11.08,
+  "width_m": 2.569,
+  "height_m": 3.05,
+  "front_m": 5.54,
+  "rear_m": 5.54,
+  "far": {
+   "file": "models/school_bus/school_bus_far.gltf",
+   "tris": 306
+  },
+  "paint": null,
+  "attach": {},
+  "axles_y": [
+   -2.4,
+   3.9
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "tank_trailer": {
+  "class": "trailer",
+  "near": {
+   "file": "models/tank_trailer/tank_trailer_near.gltf",
+   "tris": 568
+  },
+  "length_m": 13.01,
+  "width_m": 2.58,
+  "height_m": 3.225,
+  "front_m": 6.45,
+  "rear_m": 6.56,
+  "far": {
+   "file": "models/tank_trailer/tank_trailer_far.gltf",
+   "tris": 208
+  },
+  "paint": null,
+  "attach": {
+   "kingpin": [
+    0.0,
+    5.6,
+    1.2
+   ]
+  },
+  "axles_y": [
+   -5.2,
+   -4.0
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "chassis_container": {
+  "class": "trailer",
+  "near": {
+   "file": "models/chassis_container/chassis_container_near.gltf",
+   "tris": 472
+  },
+  "length_m": 12.56,
+  "width_m": 2.58,
+  "height_m": 3.84,
+  "front_m": 6.25,
+  "rear_m": 6.31,
+  "far": {
+   "file": "models/chassis_container/chassis_container_far.gltf",
+   "tris": 160
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "blue",
+     "#2B4F7E",
+     0.2
+    ],
+    [
+     "maroon",
+     "#6E2424",
+     0.18
+    ],
+    [
+     "grey",
+     "#7C8186",
+     0.15
+    ],
+    [
+     "green",
+     "#2F5A3E",
+     0.12
+    ],
+    [
+     "white",
+     "#D9D9D4",
+     0.12
+    ],
+    [
+     "brown",
+     "#6A4A32",
+     0.13
+    ],
+    [
+     "orange",
+     "#B8642A",
+     0.1
+    ]
+   ]
+  },
+  "attach": {
+   "kingpin": [
+    0.0,
+    5.3,
+    1.2
+   ]
+  },
+  "axles_y": [
+   -5.0,
+   -3.8
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "flatbed_trailer": {
+  "class": "trailer",
+  "near": {
+   "file": "models/flatbed_trailer/flatbed_trailer_near.gltf",
+   "tris": 520
+  },
+  "length_m": 14.66,
+  "width_m": 2.58,
+  "height_m": 2.775,
+  "front_m": 7.3,
+  "rear_m": 7.36,
+  "far": {
+   "file": "models/flatbed_trailer/flatbed_trailer_far.gltf",
+   "tris": 208
+  },
+  "paint": null,
+  "attach": {
+   "kingpin": [
+    0.0,
+    6.4,
+    1.2
+   ]
+  },
+  "axles_y": [
+   -6.3,
+   -5.1
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ },
+ "dump_truck": {
+  "class": "truck",
+  "near": {
+   "file": "models/dump_truck/dump_truck_near.gltf",
+   "tris": 684
+  },
+  "length_m": 7.68,
+  "width_m": 2.58,
+  "height_m": 3.5,
+  "front_m": 3.83,
+  "rear_m": 3.85,
+  "far": {
+   "file": "models/dump_truck/dump_truck_far.gltf",
+   "tris": 288
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "white",
+     "#EDEDEA",
+     0.35
+    ],
+    [
+     "red",
+     "#8A1717",
+     0.25
+    ],
+    [
+     "yellow",
+     "#D6A21E",
+     0.2
+    ],
+    [
+     "orange",
+     "#C4621F",
+     0.1
+    ],
+    [
+     "black",
+     "#141516",
+     0.1
+    ]
+   ]
+  },
+  "attach": {},
+  "axles_y": [
+   -2.9,
+   -1.65,
+   2.75
+  ],
+  "frame": "+y forward, +x right, z up, origin on the ground under the centre"
+ }
+}

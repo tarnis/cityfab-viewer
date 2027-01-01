@@ -1,0 +1,179 @@
+{
+ "version": 1,
+ "credit": "AIS: NOAA Office for Coastal Management / Marine Cadastre, U.S. Coast Guard Nationwide AIS (CC0)",
+ "days": [
+  {
+   "date": "2023-09-01",
+   "file": "ships_2023-09-01.json",
+   "vessels": 119,
+   "moving": 94,
+   "bytes": 240542,
+   "fixes": 5945,
+   "by_kind": {
+    "towboat": 76,
+    "cargo": 17,
+    "tanker": 11,
+    "workboat": 8,
+    "tug": 3,
+    "ferry": 2,
+    "dredger": 1,
+    "patrol": 1
+   },
+   "raw_positions": 47018,
+   "utc_files": [
+    "2023-09-01",
+    "2023-09-02"
+   ],
+   "headings_from_shore": 5
+  },
+  {
+   "date": "2023-11-07",
+   "file": "ships_2023-11-07.json",
+   "vessels": 112,
+   "moving": 95,
+   "bytes": 242724,
+   "fixes": 6025,
+   "by_kind": {
+    "towboat": 66,
+    "cargo": 21,
+    "tanker": 10,
+    "tug": 7,
+    "workboat": 5,
+    "dredger": 1,
+    "ferry": 1,
+    "patrol": 1
+   },
+   "raw_positions": 40838,
+   "utc_files": [
+    "2023-11-07",
+    "2023-11-08"
+   ],
+   "headings_from_shore": 1
+  },
+  {
+   "date": "2024-01-23",
+   "file": "ships_2024-01-23.json",
+   "vessels": 84,
+   "moving": 51,
+   "bytes": 121757,
+   "fixes": 2953,
+   "by_kind": {
+    "towboat": 38,
+    "cargo": 15,
+    "tug": 14,
+    "tanker": 8,
+    "workboat": 6,
+    "dredger": 1,
+    "ferry": 1,
+    "fishing": 1
+   },
+   "raw_positions": 46304,
+   "utc_files": [
+    "2024-01-23",
+    "2024-01-24"
+   ],
+   "headings_from_shore": 6
+  },
+  {
+   "date": "2024-04-03",
+   "file": "ships_2024-04-03.json",
+   "vessels": 117,
+   "moving": 97,
+   "bytes": 281748,
+   "fixes": 7042,
+   "by_kind": {
+    "towboat": 43,
+    "tug": 32,
+    "tanker": 16,
+    "cargo": 14,
+    "workboat": 4,
+    "ferry": 3,
+    "fishing": 2,
+    "dredger": 1,
+    "patrol": 1,
+    "recreational": 1
+   },
+   "raw_positions": 40292,
+   "utc_files": [
+    "2024-04-03",
+    "2024-04-04"
+   ],
+   "headings_from_shore": 6
+  },
+  {
+   "date": "2024-06-12",
+   "file": "ships_2024-06-12.json",
+   "vessels": 117,
+   "moving": 97,
+   "bytes": 289719,
+   "fixes": 7244,
+   "by_kind": {
+    "towboat": 46,
+    "tug": 29,
+    "tanker": 18,
+    "cargo": 9,
+    "workboat": 5,
+    "gas_carrier": 3,
+    "ferry": 2,
+    "dredger": 2,
+    "patrol": 1,
+    "fishing": 1,
+    "recreational": 1
+   },
+   "raw_positions": 48534,
+   "utc_files": [
+    "2024-06-12",
+    "2024-06-13"
+   ],
+   "headings_from_shore": 5
+  },
+  {
+   "date": "2024-07-08",
+   "file": "ships_2024-07-08.json",
+   "vessels": 46,
+   "moving": 19,
+   "bytes": 64843,
+   "fixes": 1558,
+   "by_kind": {
+    "towboat": 18,
+    "tug": 15,
+    "workboat": 3,
+    "tanker": 3,
+    "ferry": 2,
+    "fishing": 2,
+    "cargo": 2,
+    "dredger": 1
+   },
+   "raw_positions": 27854,
+   "utc_files": [
+    "2024-07-08",
+    "2024-07-09"
+   ],
+   "headings_from_shore": 7
+  },
+  {
+   "date": "2024-12-25",
+   "file": "ships_2024-12-25.json",
+   "vessels": 99,
+   "moving": 78,
+   "bytes": 178408,
+   "fixes": 4387,
+   "by_kind": {
+    "towboat": 37,
+    "tug": 23,
+    "cargo": 15,
+    "tanker": 12,
+    "workboat": 6,
+    "ferry": 3,
+    "fishing": 2,
+    "gas_carrier": 1
+   },
+   "raw_positions": 37510,
+   "utc_files": [
+    "2024-12-25",
+    "2024-12-26"
+   ],
+   "headings_from_shore": 5
+  }
+ ]
+}

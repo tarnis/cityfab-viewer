@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<!-- GF1 review page (ground/ground_far_lod_design.md): one ground block seen straight down, flat white light, so the picture is
+     the surfaces' own colour: ?set=<blocks json>&i=0&show=near|far&px=2048. near = the city's web ground cells through
+     Explorer's own ground shader (material_patch.js); far = the far tile. Driven by tools/ground_far_review. -->
+<head><meta charset="utf-8"><title>Far ground test</title><style>body{margin:0;background:#000}</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+    "@takram/three-geospatial": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/index.js",
+    "@takram/three-geospatial/shaders": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/shaders.js",
+    "@takram/three-atmosphere": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/index.js",
+    "@takram/three-atmosphere/shaders/bruneton": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/shaders/bruneton.js",
+    "@takram/three-clouds": "https://cdn.jsdelivr.net/npm/@takram/three-clouds@0.7.6/build/index.js",
+    "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@2.1.2/dist/N8AO.js",
+    "3d-tiles-renderer/three": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three.js",
+    "3d-tiles-renderer/three/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three-plugins.js"
+  }
+}
+</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
+import { KTX2Loader } from "three/addons/loaders/KTX2Loader.js";
+import { makeUniforms } from "./tile_shaders.js";
+import { patchMaterial } from "./material_patch.js";
+
+const LIBS = "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/";
+const q = new URLSearchParams(location.search), px = +(q.get("px") || 2048);
+const set = await (await fetch(q.get("set"))).json(), b = set.blocks[+(q.get("i") || 0)];
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(px, px); document.body.append(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xff00ff);         // magenta = nothing there
+scene.add(new THREE.AmbientLight(0xffffff, Math.PI));                                  // out = albedo
+const pending = THREE.DefaultLoadingManager;
+const idle = new Promise((ok) => { pending.onLoad = ok; });
+const U = makeUniforms(set.near_base, set.ext, renderer);
+const loader = new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath(LIBS + "draco/gltf/"))
+  .setKTX2Loader(new KTX2Loader().setTranscoderPath(LIBS + "basis/").detectSupport(renderer));
+const up = new THREE.Matrix4().makeRotationX(Math.PI / 2);                             // glTF y-up → tile z-up
+const near = q.get("show") !== "far";
+for (const t of near ? b.near : [b.far]) {
+  const g = (await loader.loadAsync(t.url)).scene;
+  g.applyMatrix4(new THREE.Matrix4().fromArray(t.matrix).multiply(up));
+  if (near) g.traverse((o) => { if (o.isMesh) patchMaterial(o.material, "ground", U); });
+  scene.add(g);
+}
+await idle;
+const [w, e, s, n] = b.extent;                                                         // metres in the block's frame
+const cam = new THREE.OrthographicCamera(w, e, n, s, 1, 4000);
+cam.position.set(0, 0, 2000); cam.up.set(0, 1, 0); cam.lookAt(0, 0, 0);
+renderer.render(scene, cam); renderer.render(scene, cam);
+window.DONE = { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+</script></body></html>

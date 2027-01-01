@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<!-- Shop interiors check page (detail/shop_interiors_design.md SI2): one storefront pane per business kind, drawn by
+     the real shader (gui/static/building_glsl.js), labelled. ?hour=18&night=1&yaw=25 (camera angle, degrees), &kind=3
+     (one kind, large). Serve CityFab2/ and open localhost:8903/explorer/web/shop_test.html. -->
+<head><meta charset="utf-8"><title>Shop interiors</title>
+<style>body{margin:0;background:#2a2d33;font:14px sans-serif;color:#fff}.l{position:fixed;transform:translate(-50%,0);background:#0009;padding:2px 8px;border-radius:3px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { BUILDING_GLSL } from "../../gui/static/building_glsl.js";
+const KINDS = ["cafe", "restaurant", "apparel", "boutique", "jewelry", "salon", "office", "grocery", "gallery", "fitness", "vacant"];
+const q = new URLSearchParams(location.search), num = (k, d) => +(q.get(k) ?? d);
+const only = num("kind", 0), hour = num("hour", 16), night = num("night", 0), yaw = num("yaw", 20) * Math.PI / 180;
+const W = 4.5, H = 2.8;                                    // pane, m
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+const uniforms = { u_weather: 0, u_mortar: new THREE.Color(0.5, 0.5, 0.5), u_mortarOn: 0, u_night: night, u_lit: 0.3, u_shop: 1, u_hour: hour, u_time: 0 };
+const decl = Object.entries(uniforms).map(([k, v]) => `uniform ${v.isColor ? "vec3" : "float"} ${k};`).join("\n");
+const cols = only ? 1 : 4, rows = only ? 1 : 3;
+const cw = innerWidth / cols, ch = innerHeight / rows;
+renderer.autoClear = false; renderer.setScissorTest(true); renderer.setClearColor(0x2a2d33); renderer.clear();
+(only ? [only] : KINDS.map((_, i) => i + 1)).forEach((kind, i) => {
+  const geo = new THREE.PlaneGeometry(W, H); geo.translate(kind * 20, H / 2 + 0.1, 0);
+  const mat = new THREE.ShaderMaterial({
+    uniforms: Object.fromEntries(Object.entries({ ...uniforms, u_flag: 4 + kind * 12 / 300, u_eye: new THREE.Vector3() }).map(([k, value]) => [k, { value }])),
+    vertexShader: "varying vec3 vP; varying vec2 vUv; void main(){ vP = position; vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: `${decl}\nuniform float u_flag; uniform vec3 u_eye; varying vec3 vP; varying vec2 vUv;\n${BUILDING_GLSL}
+      void main(){ vec3 d = vec3(0.03), e = vec3(0.0); bw_shopfront(vP, vUv, u_flag, vec3(0.0), u_eye, d, e);
+        gl_FragColor = vec4(d + e, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}` });
+  const scene = new THREE.Scene(); scene.add(new THREE.Mesh(geo, mat));
+  const cam = new THREE.PerspectiveCamera(36, cw / ch, 0.1, 100), c = new THREE.Vector3(kind * 20, H / 2 + 0.1, 0);
+  cam.position.set(c.x + 6 * Math.sin(yaw), 1.7, 6 * Math.cos(yaw)); cam.lookAt(c); mat.uniforms.u_eye.value.copy(cam.position);
+  const x = (i % cols) * cw, y = innerHeight - (Math.floor(i / cols) + 1) * ch;
+  renderer.setViewport(x, y, cw, ch); renderer.setScissor(x, y, cw, ch); renderer.render(scene, cam);
+  const l = document.createElement("div"); l.className = "l"; l.textContent = KINDS[kind - 1];
+  l.style.left = `${x + cw / 2}px`; l.style.top = `${Math.floor(i / cols) * ch + 6}px`; document.body.appendChild(l);
+});
+window.READY = true;
+</script></body></html>

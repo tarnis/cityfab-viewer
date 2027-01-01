@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "airport": "HOU+IAH",
+ "credits": [
+  "Flights: US DOT Bureau of Transportation Statistics, on-time performance (public domain)",
+  "Airports + runways: OurAirports (public domain)",
+  "Wind: Open-Meteo.com (CC BY 4.0)",
+  "Paths: modelled (not measured)"
+ ],
+ "days": [
+  {
+   "date": "2023-09-01",
+   "file": "flights_2023-09-01.json",
+   "flights": 930,
+   "dep": 464,
+   "arr": 466
+  },
+  {
+   "date": "2023-11-07",
+   "file": "flights_2023-11-07.json",
+   "flights": 926,
+   "dep": 463,
+   "arr": 463
+  },
+  {
+   "date": "2024-01-23",
+   "file": "flights_2024-01-23.json",
+   "flights": 796,
+   "dep": 396,
+   "arr": 400
+  },
+  {
+   "date": "2024-04-03",
+   "file": "flights_2024-04-03.json",
+   "flights": 908,
+   "dep": 455,
+   "arr": 453
+  },
+  {
+   "date": "2024-06-12",
+   "file": "flights_2024-06-12.json",
+   "flights": 975,
+   "dep": 489,
+   "arr": 486
+  },
+  {
+   "date": "2024-07-08",
+   "file": "flights_2024-07-08.json",
+   "flights": 115,
+   "dep": 41,
+   "arr": 74
+  },
+  {
+   "date": "2024-12-25",
+   "file": "flights_2024-12-25.json",
+   "flights": 796,
+   "dep": 399,
+   "arr": 397
+  }
+ ]
+}

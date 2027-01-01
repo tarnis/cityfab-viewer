@@ -1,0 +1,19 @@
+{
+ "version": 1,
+ "airport": "HOU+IAH",
+ "credits": [
+  "Flights: US DOT Bureau of Transportation Statistics, on-time performance (public domain)",
+  "Airports + runways: OurAirports (public domain)",
+  "Wind: Open-Meteo.com (CC BY 4.0)",
+  "Paths: modelled (not measured)"
+ ],
+ "days": [
+  {
+   "date": "2023-09-01",
+   "file": "flights_2023-09-01.json",
+   "flights": 930,
+   "dep": 464,
+   "arr": 466
+  }
+ ]
+}

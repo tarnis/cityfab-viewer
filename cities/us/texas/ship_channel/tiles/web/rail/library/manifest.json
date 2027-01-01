@@ -1,0 +1,328 @@
+{
+ "loco_road": {
+  "class": "locomotive",
+  "near": {
+   "file": "models/loco_road/loco_road_near.gltf",
+   "tris": 1272
+  },
+  "length_m": 23.2,
+  "width_m": 3.17,
+  "height_m": 4.75,
+  "front_m": 11.6,
+  "rear_m": 11.6,
+  "far": {
+   "file": "models/loco_road/loco_road_far.gltf",
+   "tris": 432
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "yellow",
+     "#C9A227",
+     0.3
+    ],
+    [
+     "dark_grey",
+     "#3A3D40",
+     0.25
+    ],
+    [
+     "black",
+     "#16171A",
+     0.2
+    ],
+    [
+     "orange",
+     "#C25A1C",
+     0.15
+    ],
+    [
+     "blue",
+     "#24406C",
+     0.1
+    ]
+   ]
+  },
+  "attach": {
+   "bogies": [
+    -6.9,
+    6.9
+   ]
+  },
+  "frame": "+y forward, +x right, z up, origin on the rail head under the centre; length over couplers"
+ },
+ "loco_switcher": {
+  "class": "locomotive",
+  "near": {
+   "file": "models/loco_switcher/loco_switcher_near.gltf",
+   "tris": 856
+  },
+  "length_m": 14.4,
+  "width_m": 3.05,
+  "height_m": 4.4,
+  "front_m": 7.2,
+  "rear_m": 7.2,
+  "far": {
+   "file": "models/loco_switcher/loco_switcher_far.gltf",
+   "tris": 280
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "black",
+     "#16171A",
+     0.4
+    ],
+    [
+     "yellow",
+     "#C9A227",
+     0.3
+    ],
+    [
+     "blue",
+     "#24406C",
+     0.3
+    ]
+   ]
+  },
+  "attach": {
+   "bogies": [
+    -4.2,
+    4.2
+   ]
+  },
+  "frame": "+y forward, +x right, z up, origin on the rail head under the centre; length over couplers"
+ },
+ "tank_car": {
+  "class": "car",
+  "near": {
+   "file": "models/tank_car/tank_car_near.gltf",
+   "tris": 888
+  },
+  "length_m": 18.6,
+  "width_m": 3.1,
+  "height_m": 4.33,
+  "front_m": 9.3,
+  "rear_m": 9.3,
+  "far": {
+   "file": "models/tank_car/tank_car_far.gltf",
+   "tris": 296
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "black",
+     "#151617",
+     0.7
+    ],
+    [
+     "white",
+     "#D9D9D4",
+     0.15
+    ],
+    [
+     "grey",
+     "#7C8186",
+     0.15
+    ]
+   ]
+  },
+  "attach": {
+   "bogies": [
+    -6.2,
+    6.2
+   ]
+  },
+  "frame": "+y forward, +x right, z up, origin on the rail head under the centre; length over couplers"
+ },
+ "covered_hopper": {
+  "class": "car",
+  "near": {
+   "file": "models/covered_hopper/covered_hopper_near.gltf",
+   "tris": 808
+  },
+  "length_m": 18.6,
+  "width_m": 3.15,
+  "height_m": 4.66,
+  "front_m": 9.3,
+  "rear_m": 9.3,
+  "far": {
+   "file": "models/covered_hopper/covered_hopper_far.gltf",
+   "tris": 264
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "grey",
+     "#A3A6A8",
+     0.45
+    ],
+    [
+     "white",
+     "#D9D9D4",
+     0.3
+    ],
+    [
+     "brown",
+     "#6A4A32",
+     0.25
+    ]
+   ]
+  },
+  "attach": {
+   "bogies": [
+    -6.3,
+    6.3
+   ]
+  },
+  "frame": "+y forward, +x right, z up, origin on the rail head under the centre; length over couplers"
+ },
+ "boxcar": {
+  "class": "car",
+  "near": {
+   "file": "models/boxcar/boxcar_near.gltf",
+   "tris": 776
+  },
+  "length_m": 17.4,
+  "width_m": 3.29,
+  "height_m": 4.9,
+  "front_m": 8.7,
+  "rear_m": 8.7,
+  "far": {
+   "file": "models/boxcar/boxcar_far.gltf",
+   "tris": 216
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "brown",
+     "#6A3B26",
+     0.45
+    ],
+    [
+     "red",
+     "#7E2A20",
+     0.25
+    ],
+    [
+     "blue",
+     "#2B4F7E",
+     0.15
+    ],
+    [
+     "green",
+     "#2F5A3E",
+     0.15
+    ]
+   ]
+  },
+  "attach": {
+   "bogies": [
+    -5.9,
+    5.9
+   ]
+  },
+  "frame": "+y forward, +x right, z up, origin on the rail head under the centre; length over couplers"
+ },
+ "gondola": {
+  "class": "car",
+  "near": {
+   "file": "models/gondola/gondola_near.gltf",
+   "tris": 808
+  },
+  "length_m": 16.6,
+  "width_m": 3.12,
+  "height_m": 2.7,
+  "front_m": 8.3,
+  "rear_m": 8.3,
+  "far": {
+   "file": "models/gondola/gondola_far.gltf",
+   "tris": 280
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "black",
+     "#16171A",
+     0.5
+    ],
+    [
+     "brown",
+     "#5A3A28",
+     0.5
+    ]
+   ]
+  },
+  "attach": {
+   "bogies": [
+    -5.6,
+    5.6
+   ]
+  },
+  "frame": "+y forward, +x right, z up, origin on the rail head under the centre; length over couplers"
+ },
+ "well_car": {
+  "class": "car",
+  "near": {
+   "file": "models/well_car/well_car_near.gltf",
+   "tris": 824
+  },
+  "length_m": 21.6,
+  "width_m": 2.9,
+  "height_m": 5.99,
+  "front_m": 10.8,
+  "rear_m": 10.8,
+  "far": {
+   "file": "models/well_car/well_car_far.gltf",
+   "tris": 296
+  },
+  "paint": {
+   "part": "painted_metal#body",
+   "mix": [
+    [
+     "blue",
+     "#2B4F7E",
+     0.2
+    ],
+    [
+     "white",
+     "#D9D9D4",
+     0.2
+    ],
+    [
+     "grey",
+     "#7C8186",
+     0.2
+    ],
+    [
+     "green",
+     "#2F5A3E",
+     0.15
+    ],
+    [
+     "orange",
+     "#B8642A",
+     0.1
+    ],
+    [
+     "maroon",
+     "#6E2424",
+     0.15
+    ]
+   ]
+  },
+  "attach": {
+   "bogies": [
+    -8.3,
+    8.3
+   ]
+  },
+  "frame": "+y forward, +x right, z up, origin on the rail head under the centre; length over couplers"
+ }
+}

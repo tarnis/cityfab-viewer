@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<!-- Shop fronts of one real building, drawn by Explorer's own tile shader without the rest of the city
+     (detail/shop_interiors_design.md SI3c): ?building=detail_707_yale_st&hour=19&night=1&yaw=20 (degrees off straight on)
+     &dist=12 (m) &shop=0 (0 = the widest). Needs the master tileset (step 5). Drag = orbit. window.BAD = pixels that are
+     not a number (must be 0: one of them turns the whole night view black through the glow). -->
+<head><meta charset="utf-8"><title>Shop fronts</title><style>body{margin:0;overflow:hidden}</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+    "@takram/three-geospatial": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/index.js",
+    "@takram/three-geospatial/shaders": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/shaders.js",
+    "@takram/three-atmosphere": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/index.js",
+    "@takram/three-atmosphere/shaders/bruneton": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/shaders/bruneton.js",
+    "@takram/three-clouds": "https://cdn.jsdelivr.net/npm/@takram/three-clouds@0.7.6/build/index.js",
+    "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@2.1.2/dist/N8AO.js",
+    "3d-tiles-renderer/three": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three.js",
+    "3d-tiles-renderer/three/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three-plugins.js"
+  }
+}
+</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { CityShaderPlugin, makeUniforms, setNight, setShops } from "./tile_shaders.js";
+import { StreetLights } from "./street_lights.js";
+const q = new URLSearchParams(location.search), num = (k, d) => +(q.get(k) ?? d);
+const base = new URL(q.get("base") ?? "../../cities/us/texas/houston/tiles/tileset/", location.href).href;
+const bid = q.get("building") ?? "detail_707_yale_st", hour = num("hour", 19), night = num("night", hour < 7 || hour > 18 ? 1 : 0);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(night ? 0x0b0d12 : 0x9fb9d4);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment()).texture;
+scene.environmentIntensity = night ? 0.05 : 0.5;
+const sun = new THREE.DirectionalLight(0xfff2dd, night ? 0.1 : 2.5); sun.position.set(40, 60, 30); scene.add(sun);
+const U = makeUniforms(base, null, renderer);
+new StreetLights(null, U, scene);                                    // declares the lamp uniforms
+setNight(U, night); setShops(U, 1, hour);
+const { blocks } = await (await fetch(`${base}buildings/blocks.json`)).json();
+const [name, b] = Object.entries(blocks).find(([, v]) => v.ids.includes(bid)), index = b.ids.indexOf(bid) + 1;
+const gltf = await new GLTFLoader().loadAsync(`${base}buildings/${name}.glb`);
+new CityShaderPlugin(U, base).processTileModel(gltf.scene, { content: { uri: `buildings/${name}.glb` } });
+scene.add(gltf.scene);
+const shops = new Map();                                             // one entry per shop: centre, outward normal, panes
+gltf.scene.traverse((o) => {
+  const g = o.geometry?.attributes;
+  if (!g?._shop) return;
+  for (let i = 0; i < g.position.count; i++) {
+    if (Math.round(g.uv1.getY(i)) !== index) continue;
+    const n = new THREE.Vector3().fromBufferAttribute(g.normal, i), p = new THREE.Vector3().fromBufferAttribute(g.position, i);
+    const key = [g.uv1.getX(i).toFixed(3), g._shop.getZ(i).toFixed(2), n.x.toFixed(1), n.z.toFixed(1)].join("/");
+    const s = shops.get(key) ?? shops.set(key, { c: new THREE.Vector3(), n, k: 0, w: g._shop.getZ(i) % 100 }).get(key);
+    s.c.add(p); s.k++;
+  }
+});
+window.SHOPS = [...shops.entries()].sort((x, y) => y[1].k - x[1].k).map(([k, s]) => `${k} ×${s.k / 4}`);
+const s = [...shops.values()].sort((x, y) => y.k - x.k)[num("shop", 0)], a = num("yaw", 20) * Math.PI / 180;
+const c = s.c.divideScalar(s.k), d = s.n.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), a);
+const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.2, 600);
+cam.position.copy(c).addScaledVector(d, num("dist", 12)); cam.position.y = c.y + num("up", 0.2);
+const controls = new OrbitControls(cam, renderer.domElement); controls.target.copy(c); controls.update();
+const draw = () => renderer.render(scene, cam);
+controls.addEventListener("change", draw);
+while (!U.u_shopRooms.value) await new Promise((r) => setTimeout(r, 50));
+draw();
+window.countBad = () => {                                            // not-a-number / infinite pixels, unclamped
+  const t = new THREE.WebGLRenderTarget(innerWidth, innerHeight, { type: THREE.FloatType, samples: 4 }), px = new Float32Array(innerWidth * innerHeight * 4);
+  renderer.setRenderTarget(t); draw(); renderer.readRenderTargetPixels(t, 0, 0, innerWidth, innerHeight, px); renderer.setRenderTarget(null); draw();
+  return px.reduce((n, v) => n + !Number.isFinite(v), 0);
+};
+window.READY = true;
+</script></body></html>

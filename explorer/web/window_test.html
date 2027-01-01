@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<!-- One glass for every window: check page (detail/window_interiors_design.md WR1). Three walls side by side, drawn by
+     Explorer's own building shader: a shop front with offices above, a house with paned windows, a detail-model house
+     with plain panes. ?hour=14 (19 = evening) &yaw=0 (degrees) &dist=17 (m) &lit=0.6 (share of lit rooms) &glass=0 (today's look) &see= &mirror= (glass_controls.js)
+     &x=0 (m, look along the wall) &y=3. Drag = orbit. Serve CityFab2/, open localhost:8903/explorer/web/window_test.html. -->
+<head><meta charset="utf-8"><title>Windows</title>
+<style>body{margin:0;overflow:hidden}</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "postprocessing": "https://cdn.jsdelivr.net/npm/postprocessing@6.39.6/build/index.js",
+    "@takram/three-geospatial": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/index.js",
+    "@takram/three-geospatial/shaders": "https://cdn.jsdelivr.net/npm/@takram/three-geospatial@0.9.1/build/shaders.js",
+    "@takram/three-atmosphere": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/index.js",
+    "@takram/three-atmosphere/shaders/bruneton": "https://cdn.jsdelivr.net/npm/@takram/three-atmosphere@0.19.1/build/shaders/bruneton.js",
+    "@takram/three-clouds": "https://cdn.jsdelivr.net/npm/@takram/three-clouds@0.7.6/build/index.js",
+    "n8ao": "https://cdn.jsdelivr.net/npm/n8ao@2.1.2/dist/N8AO.js",
+    "3d-tiles-renderer/three": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three.js",
+    "3d-tiles-renderer/three/plugins": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three-plugins.js"
+  }
+}
+</script></head>
+<body><script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { CityShaderPlugin, makeUniforms, setGlass, setLitShare, setNight, setShops, setWeathering } from "./tile_shaders.js";
+import { glassControls } from "./glass_controls.js";
+import { skies } from "./glass_sky.js";
+import { StreetLights } from "./street_lights.js";
+const q = new URLSearchParams(location.search), num = (k, d) => +(q.get(k) ?? d), M = "../../assets/materials/";
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(innerWidth, innerHeight); renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(), U = makeUniforms("../../assets/", null, renderer);   // the plugin loads <base>shops/rooms.webp
+new StreetLights(null, U, scene);
+setLitShare(U, num("lit", 0.6)); setWeathering(U, 0.2);
+const setSky = skies(renderer, scene);
+const loader = new THREE.TextureLoader(), mats = {};
+function material(name, tex, color) {                                // as the tiles carry them: library texture × tint
+  const t = (f, srgb) => { const x = loader.load(`${M}${tex}/${f}.png`); x.wrapS = x.wrapT = THREE.RepeatWrapping; if (srgb) x.colorSpace = THREE.SRGBColorSpace; return x; };
+  const r = t("roughness");
+  return Object.assign(mats[name] ??= new THREE.MeshStandardMaterial({ map: t("albedo", true), roughnessMap: r, metalnessMap: r, metalness: 0, color }), { name });
+}
+const group = new THREE.Group(); scene.add(group);
+// A quad on the wall plane: x0, y0, w, h (m), z (m, out of the wall); uv 0–1 or metres; kind → TEXCOORD_1.x, room → _SHOP.
+function quad(mat, x0, y0, w, h, z, { kind = 0, room = null, metres = 0 } = {}) {
+  const g = new THREE.PlaneGeometry(w, h); g.translate(x0 + w / 2, y0 + h / 2, z);
+  const P = g.attributes.position, uv = [], k = [], s = [];
+  for (let i = 0; i < 4; i++) {
+    const x = P.getX(i), y = P.getY(i);
+    uv.push(...(metres ? [x / metres, y / metres] : [(x - x0) / w, 1 - (y - y0) / h])); k.push(kind, 1);
+    s.push(...(room ? [x - room.x, y - room.y, room.w + 100 * room.seed, room.h] : [0, 0, 0, 0]));
+  }
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("uv1", new THREE.Float32BufferAttribute(k, 2));
+  if (kind) g.setAttribute("_shop", new THREE.Float32BufferAttribute(s, 4));
+  group.add(new THREE.Mesh(g, mat));
+}
+const trim = material("trim_white", "trim", 0xe8e6e0), paned = material("window_window", "window", 0xffffff);
+const pane = material("window_glass", "glass", 0x8fa3ad), shopGlass = material("storefront_storefront_glass", "storefront_glass", 0x8fa3ad);
+const frame = (x, y, w, h, t = 0.07) => { for (const a of [[x - t, y - t, w + 2 * t, t], [x - t, y + h, w + 2 * t, t], [x - t, y, t, h], [x + w, y, t, h]]) quad(trim, ...a, 0.05, { metres: 1 }); };
+function detailWindow(x, y, w, h, room, kind) {                      // two sashes of plain glass with a modelled rail
+  quad(pane, x, y, w, h, 0.02, { kind, room, metres: 1 }); frame(x, y, w, h); quad(trim, x, y + h / 2 - 0.03, w, 0.06, 0.05, { metres: 1 });
+}
+function panedWindow(x, y, w, h, room, kind) { quad(paned, x, y, w, h, 0.02, { kind, room }); }
+const [LIVING, BED, KITCHEN, OFFICE] = [0.1, 0.2, 0.3, 0.4];
+const walls = [[-15, 9, material("wall_brick", "brick", 0xa8664e), 0.7], [-5, 10, material("wall_siding", "wood_siding", 0xd9dccf), 1.5], [6, 9, material("wall_brick2", "brick", 0xb9a58c), 0.7]];
+for (const [x, w, mat, m] of walls) quad(mat, x, 0, w, 6.6, 0, { metres: m });
+// shops: cafe and clothes, offices above
+for (const [x, k, seed] of [[-14.7, 1, 0], [-10.3, 3, 1]]) {
+  const room = { x, y: 0.1, w: 4.1, h: 3, seed };
+  for (let i = 0; i < 2; i++) { quad(shopGlass, x + i * 2.1, 0.5, 2.0, 2.4, 0.02, { kind: 4 + k * 12 / 300, room, metres: 1 }); frame(x + i * 2.1, 0.5, 2.0, 2.4); }
+}
+for (const [x, seed] of [[-14.5, 31], [-10.1, 12]]) for (const dx of [0, 1.9]) detailWindow(x + dx, 4.2, 1.3, 1.7, { x: x - 0.4, y: 3.5, w: 4, h: 2.7, seed }, 2 + OFFICE);
+// house, paned picture windows: pairs share a room
+for (const [x, y, seed, t] of [[-4.4, 1.0, 8, LIVING], [0.6, 1.0, 4, KITCHEN], [-4.4, 4.2, 12, BED], [0.6, 4.2, 3, BED]])
+  for (const dx of [0, 1.7]) panedWindow(x + dx, y, 1.1, 1.6, { x: x - 0.6, y: y - 0.8, w: 4.2, h: 2.7, seed }, 1 + t);
+// detail house: plain panes with modelled sashes
+for (const [x, y, seed, t] of [[6.6, 1.0, 71, LIVING], [10.8, 1.0, 14, LIVING], [6.6, 4.2, 82, BED], [10.8, 4.2, 38, BED]])
+  for (const dx of [0, 1.7]) detailWindow(x + dx, y, 1.1, 1.6, { x: x - 0.6, y: y - 0.8, w: 4.0, h: 2.7, seed }, 2 + t);
+new CityShaderPlugin(U, "../../assets/").processTileModel(group, { content: { uri: "buildings/check.glb" } });
+
+const cam = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 500), a = num("yaw", 0) * Math.PI / 180;
+const tx = num("x", 0), ty = num("y", 3), d = num("dist", 17);
+cam.position.set(tx + d * Math.sin(a), ty - 0.6, d * Math.cos(a));
+const controls = new OrbitControls(cam, renderer.domElement); controls.target.set(tx, ty, 0); controls.update();
+const draw = () => renderer.render(scene, cam);
+const apply = glassControls(q, ({ glass, night, see, mirror }) => {
+  setNight(U, night ? 1 : 0); setShops(U, 1, night ? 19 : 14); setGlass(U, glass, see, mirror); setSky(night); draw();
+});
+controls.addEventListener("change", draw);
+await new Promise((r) => { THREE.DefaultLoadingManager.onLoad = r; });
+while (!U.u_shopRooms.value) await new Promise((r) => setTimeout(r, 50));
+apply(); window.READY = true;
+</script></body></html>

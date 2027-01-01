@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Explorer smoke tests</title>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+               "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+               "3d-tiles-renderer/three": "https://cdn.jsdelivr.net/npm/3d-tiles-renderer@0.5.5/build/index.three.js" } }
+</script>
+</head>
+<body>
+<pre id="out">running…</pre>
+<script type="module">
+// Smoke tests of page modules with a selfTest() (no tiles, no rendering). window.RESULT = lines; "FAIL" on any error.
+const mods = ["./scene_date.js", "./scene_clock.js", "./weather.js", "./ships/ship_tracks.js", "./ships/ship_fleet.js", "./tree_lod.js", "./parser_release.js", "./time_bar.js", "./air/air_tracks.js", "./contact_link.js", "./home_view.js"];
+const lines = [];
+for (const m of mods) {
+  try { lines.push((await import(m)).selfTest()); } catch (e) { lines.push(`FAIL ${m}: ${e.message}`); }
+}
+document.getElementById("out").textContent = lines.join("\n");
+window.RESULT = lines;
+</script>
+</body>
+</html>

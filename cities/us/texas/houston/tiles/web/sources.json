@@ -1,0 +1,199 @@
+{
+ "version": 1,
+ "city": "Houston",
+ "built": "2027-01-01",
+ "layers": [
+  {
+   "layer": "Buildings",
+   "source": "OpenStreetMap footprints",
+   "date": "fetched 2026-11-21",
+   "stats": [
+    [
+     "buildings",
+     124
+    ],
+    [
+     "detail district",
+     216
+    ]
+   ]
+  },
+  {
+   "layer": "Heights, roofs",
+   "source": "USGS 3DEP LiDAR TX_Coastal_B1_2018",
+   "date": "flown 2018",
+   "stats": [
+    [
+     "measured",
+     122
+    ],
+    [
+     "sparse / reverted",
+     2
+    ]
+   ]
+  },
+  {
+   "layer": "Facades",
+   "source": "Street View photos read by Claude",
+   "date": "photos 2013-01 – 2026-04",
+   "stats": [
+    [
+     "buildings read",
+     124
+    ],
+    [
+     "detail photos",
+     578
+    ]
+   ]
+  },
+  {
+   "layer": "Trees",
+   "source": "LiDAR crowns (same flight)",
+   "date": "flown 2018",
+   "stats": [
+    [
+     "trees",
+     657
+    ],
+    [
+     "types",
+     "live oak 356, broadleaf generic 147, magnolia 68, loblolly pine 40"
+    ]
+   ]
+  },
+  {
+   "layer": "Street furniture",
+   "source": "Mapillary map features + OpenStreetMap",
+   "date": "last seen 2012 – 2026",
+   "stats": [
+    [
+     "objects",
+     2539
+    ],
+    [
+     "most",
+     "utility pole 520, driveway 333, pole 318"
+    ]
+   ]
+  },
+  {
+   "layer": "Ground",
+   "source": "USDA NAIP aerial",
+   "date": "2024-10-13",
+   "stats": [
+    [
+     "grass m²",
+     321962
+    ],
+    [
+     "paved lots m²",
+     380632
+    ]
+   ]
+  },
+  {
+   "layer": "Water",
+   "source": "OpenStreetMap + USDA NAIP, levels from USGS 3DEP",
+   "date": "fetched 2026-12-27",
+   "stats": [
+    [
+     "bodies",
+     5
+    ],
+    [
+     "area m²",
+     137751
+    ]
+   ]
+  },
+  {
+   "layer": "Terrain",
+   "source": "USGS 3DEP 1 m DEM",
+   "date": "—",
+   "stats": [
+    [
+     "area",
+     "4.1 × 6.6 km"
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Roads, lanes",
+   "source": "© OpenStreetMap contributors",
+   "date": "fetched 2026-12-30",
+   "stats": [
+    [
+     "lanes",
+     789
+    ],
+    [
+     "lane-km",
+     116.6
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Traffic counts",
+   "source": "H-GAC / TxDOT / City of Houston",
+   "date": "counted 2007 – 2012",
+   "stats": [
+    [
+     "counts used",
+     "17 of 30"
+    ],
+    [
+     "roads from counts",
+     25
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Signals, stops",
+   "source": "City of Houston TDO + OSM stop signs",
+   "date": "fetched 2026-12-26",
+   "stats": [
+    [
+     "signals",
+     16
+    ],
+    [
+     "stop-controlled",
+     141
+    ]
+   ]
+  },
+  {
+   "group": "traffic",
+   "layer": "Day shapes",
+   "source": "FHWA TMAS 2023: 3 continuous count stations within 40 km (2U, 3U), 982 station-days",
+   "date": "by kind of day",
+   "stats": [
+    [
+     "weekday",
+     "× 1.06"
+    ],
+    [
+     "friday",
+     "× 1.13"
+    ],
+    [
+     "saturday",
+     "× 0.93"
+    ],
+    [
+     "sunday",
+     "× 0.75"
+    ],
+    [
+     "holiday",
+     "× 0.76"
+    ]
+   ]
+  }
+ ]
+}

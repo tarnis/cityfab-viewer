@@ -1,0 +1,563 @@
+{
+ "models": {
+  "towboat": {
+   "near": {
+    "file": "models/towboat/towboat_near.gltf",
+    "tris": 478
+   },
+   "length_m": 42.17,
+   "width_m": 11.22,
+   "height_m": 16.18,
+   "draft_m": 2.7,
+   "far": {
+    "file": "models/towboat/towboat_far.gltf",
+    "tris": 346
+   },
+   "hull": {
+    "L": 42,
+    "B": 11,
+    "T": 2.7,
+    "D": 3.6
+   }
+  },
+  "tank_barge": {
+   "near": {
+    "file": "models/tank_barge/tank_barge_near.gltf",
+    "tris": 272
+   },
+   "length_m": 59.5,
+   "width_m": 10.91,
+   "height_m": 2.25,
+   "draft_m": 2.7,
+   "far": {
+    "file": "models/tank_barge/tank_barge_far.gltf",
+    "tris": 96
+   },
+   "hull": {
+    "L": 59.5,
+    "B": 10.7,
+    "T": 2.7,
+    "D": 3.7
+   }
+  },
+  "tug": {
+   "near": {
+    "file": "models/tug/tug_near.gltf",
+    "tris": 456
+   },
+   "length_m": 30.25,
+   "width_m": 11.4,
+   "height_m": 14.18,
+   "draft_m": 4.5,
+   "far": {
+    "file": "models/tug/tug_far.gltf",
+    "tris": 342
+   },
+   "hull": {
+    "L": 30,
+    "B": 11,
+    "T": 4.5,
+    "D": 5.6
+   }
+  },
+  "ferry": {
+   "near": {
+    "file": "models/ferry/ferry_near.gltf",
+    "tris": 258
+   },
+   "length_m": 25.0,
+   "width_m": 10.2,
+   "height_m": 9.68,
+   "draft_m": 1.8,
+   "far": {
+    "file": "models/ferry/ferry_far.gltf",
+    "tris": 204
+   },
+   "hull": {
+    "L": 25,
+    "B": 10,
+    "T": 1.8,
+    "D": 3.0
+   }
+  },
+  "launch": {
+   "near": {
+    "file": "models/launch/launch_near.gltf",
+    "tris": 270
+   },
+   "length_m": 16.0,
+   "width_m": 5.1,
+   "height_m": 5.97,
+   "draft_m": 1.2,
+   "far": {
+    "file": "models/launch/launch_far.gltf",
+    "tris": 248
+   },
+   "hull": {
+    "L": 16,
+    "B": 5,
+    "T": 1.2,
+    "D": 2.5
+   }
+  },
+  "workboat": {
+   "near": {
+    "file": "models/workboat/workboat_near.gltf",
+    "tris": 334
+   },
+   "length_m": 22.0,
+   "width_m": 6.63,
+   "height_m": 9.08,
+   "draft_m": 1.5,
+   "far": {
+    "file": "models/workboat/workboat_far.gltf",
+    "tris": 264
+   },
+   "hull": {
+    "L": 22,
+    "B": 6.5,
+    "T": 1.5,
+    "D": 3.0
+   }
+  },
+  "fishing": {
+   "near": {
+    "file": "models/fishing/fishing_near.gltf",
+    "tris": 300
+   },
+   "length_m": 20.0,
+   "width_m": 18.05,
+   "height_m": 11.58,
+   "draft_m": 2.5,
+   "far": {
+    "file": "models/fishing/fishing_far.gltf",
+    "tris": 272
+   },
+   "hull": {
+    "L": 20,
+    "B": 6.5,
+    "T": 2.5,
+    "D": 3.6
+   }
+  },
+  "dredger": {
+   "near": {
+    "file": "models/dredger/dredger_near.gltf",
+    "tris": 398
+   },
+   "length_m": 89.71,
+   "width_m": 14.28,
+   "height_m": 23.5,
+   "draft_m": 9.07,
+   "far": {
+    "file": "models/dredger/dredger_far.gltf",
+    "tris": 303
+   },
+   "hull": {
+    "L": 70,
+    "B": 14,
+    "T": 2.5,
+    "D": 4.0
+   }
+  },
+  "recreational": {
+   "near": {
+    "file": "models/recreational/recreational_near.gltf",
+    "tris": 220
+   },
+   "length_m": 8.0,
+   "width_m": 2.65,
+   "height_m": 2.58,
+   "draft_m": 0.5,
+   "far": {
+    "file": "models/recreational/recreational_far.gltf",
+    "tris": 204
+   },
+   "hull": {
+    "L": 8,
+    "B": 2.6,
+    "T": 0.5,
+    "D": 1.3
+   }
+  },
+  "tanker": {
+   "near": {
+    "file": "models/tanker/tanker_near.gltf",
+    "tris": 846
+   },
+   "length_m": 183.0,
+   "width_m": 32.64,
+   "height_m": 29.38,
+   "draft_m": 11.0,
+   "far": {
+    "file": "models/tanker/tanker_far.gltf",
+    "tris": 499
+   },
+   "hull": {
+    "L": 183,
+    "B": 32,
+    "T": 11,
+    "D": 18
+   }
+  },
+  "gas_carrier": {
+   "near": {
+    "file": "models/gas_carrier/gas_carrier_near.gltf",
+    "tris": 848
+   },
+   "length_m": 230.0,
+   "width_m": 36.72,
+   "height_m": 33.38,
+   "draft_m": 11.0,
+   "far": {
+    "file": "models/gas_carrier/gas_carrier_far.gltf",
+    "tris": 508
+   },
+   "hull": {
+    "L": 230,
+    "B": 36,
+    "T": 11,
+    "D": 22
+   }
+  },
+  "cargo": {
+   "near": {
+    "file": "models/cargo/cargo_near.gltf",
+    "tris": 888
+   },
+   "length_m": 190.0,
+   "width_m": 32.64,
+   "height_m": 29.38,
+   "draft_m": 11.0,
+   "far": {
+    "file": "models/cargo/cargo_far.gltf",
+    "tris": 704
+   },
+   "hull": {
+    "L": 190,
+    "B": 32,
+    "T": 11,
+    "D": 18
+   }
+  }
+ },
+ "kinds": {
+  "towboat": {
+   "model": "towboat",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "black",
+      "#1A1B1C",
+      0.3
+     ],
+     [
+      "red",
+      "#8B1E1A",
+      0.25
+     ],
+     [
+      "blue",
+      "#1F3F73",
+      0.2
+     ],
+     [
+      "green",
+      "#2B4A3A",
+      0.15
+     ],
+     [
+      "white",
+      "#E6E6E0",
+      0.1
+     ]
+    ]
+   }
+  },
+  "tug": {
+   "model": "tug",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "red",
+      "#9A1F1A",
+      0.35
+     ],
+     [
+      "black",
+      "#1A1B1C",
+      0.25
+     ],
+     [
+      "green",
+      "#2A5A3E",
+      0.2
+     ],
+     [
+      "blue",
+      "#1F4F8F",
+      0.2
+     ]
+    ]
+   }
+  },
+  "tanker": {
+   "model": "tanker",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "black",
+      "#1A1B1C",
+      0.3
+     ],
+     [
+      "red-brown",
+      "#7A231C",
+      0.2
+     ],
+     [
+      "navy",
+      "#1C2C4C",
+      0.2
+     ],
+     [
+      "green",
+      "#2B4A3A",
+      0.15
+     ],
+     [
+      "grey",
+      "#5A5F63",
+      0.15
+     ]
+    ]
+   }
+  },
+  "gas_carrier": {
+   "model": "gas_carrier",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "navy",
+      "#1C2C4C",
+      0.35
+     ],
+     [
+      "black",
+      "#1A1B1C",
+      0.25
+     ],
+     [
+      "grey",
+      "#5A5F63",
+      0.2
+     ],
+     [
+      "green",
+      "#2B4A3A",
+      0.2
+     ]
+    ]
+   }
+  },
+  "cargo": {
+   "model": "cargo",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "black",
+      "#1A1B1C",
+      0.3
+     ],
+     [
+      "blue",
+      "#24447A",
+      0.25
+     ],
+     [
+      "grey",
+      "#5A5F63",
+      0.2
+     ],
+     [
+      "green",
+      "#2B4A3A",
+      0.15
+     ],
+     [
+      "red-brown",
+      "#7A231C",
+      0.1
+     ]
+    ]
+   }
+  },
+  "ferry": {
+   "model": "ferry",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "white",
+      "#E6E6E0",
+      1.0
+     ]
+    ]
+   }
+  },
+  "pilot": {
+   "model": "launch",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "black",
+      "#151515",
+      0.6
+     ],
+     [
+      "orange",
+      "#D9601A",
+      0.4
+     ]
+    ]
+   }
+  },
+  "patrol": {
+   "model": "launch",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "grey",
+      "#7A8085",
+      0.5
+     ],
+     [
+      "navy",
+      "#1C2C4C",
+      0.5
+     ]
+    ]
+   }
+  },
+  "workboat": {
+   "model": "workboat",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "white",
+      "#E6E6E0",
+      0.5
+     ],
+     [
+      "grey",
+      "#5A5F63",
+      0.3
+     ],
+     [
+      "blue",
+      "#24447A",
+      0.2
+     ]
+    ]
+   }
+  },
+  "fishing": {
+   "model": "fishing",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "white",
+      "#E6E6E0",
+      0.7
+     ],
+     [
+      "green",
+      "#2B4A3A",
+      0.3
+     ]
+    ]
+   }
+  },
+  "dredger": {
+   "model": "dredger",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "orange",
+      "#C8551A",
+      0.5
+     ],
+     [
+      "yellow",
+      "#D9A21E",
+      0.3
+     ],
+     [
+      "red",
+      "#9A1F1A",
+      0.2
+     ]
+    ]
+   }
+  },
+  "recreational": {
+   "model": "recreational",
+   "paint": {
+    "part": "painted_metal#hull",
+    "mix": [
+     [
+      "white",
+      "#E6E6E0",
+      0.85
+     ],
+     [
+      "blue",
+      "#24447A",
+      0.15
+     ]
+    ]
+   }
+  }
+ },
+ "tow": {
+  "barge": "tank_barge",
+  "paint": {
+   "part": "painted_metal#hull",
+   "mix": [
+    [
+     "black",
+     "#1C1C1C",
+     0.5
+    ],
+    [
+     "rust red",
+     "#6E2A1C",
+     0.3
+    ],
+    [
+     "grey",
+     "#555A5E",
+     0.2
+    ]
+   ]
+  },
+  "note": "towboat reported length / beam = the whole tow: barges ahead in rows \u00d7 strings (59.5 \u00d7 10.7 m each); loaded barges at their 2.7 m draft, empty ones lifted ~2 m"
+ },
+ "lens_codes": {
+  "lens_white": 7.0,
+  "lens_red": 8.0,
+  "lens_green": 9.0,
+  "lens_yellow": 10.0
+ },
+ "frame": "+y bow, +x starboard, z up, origin on the waterline under the centre (m)"
+}
